@@ -7,7 +7,7 @@ Set-PSDebug -Trace 1
 mkdir "build-$Build" | Out-Null
 Set-Location "build-$Build"
 
-& cmake .. -G "Visual Studio 18 2026" `
+& cmake .. -G "Ninja" `
     -DBUILD_OR_FAIL=1 `
     -DBUILD_CLIENT=1 -DBUILD_SERVER=1 `
     -DBUILD_MASTER=1 -DBUILD_LAUNCHER=1 `

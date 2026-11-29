@@ -51,11 +51,11 @@ jobs:
     - name: Turn on problem matcher
       uses: ammaraskar/msvc-problem-matcher@master
     - name: Run build
-      run: cmake --build .\build\ --config RelWithDebInfo --parallel
+      run: cmake --build .\build-x64\ --config RelWithDebInfo --parallel
     - name: Run unit tests
       run: .\build\tests\unit-tests\RelWithDebInfo\odagtest
     - name: Check cvar documentation is up to date
-      run: cmake --build .\build\ --target cvardocs-check --config RelWithDebInfo
+      run: cmake --build .\build-x64\ --target cvardocs-check --config RelWithDebInfo
     - name: Prepare artifact
       run: .\ci\win-artifact.ps1 -Build "x64"
     - name: Stage artifacts for testing
@@ -78,7 +78,7 @@ jobs:
         python .\secret.py decrypt doom2
       env:
         SECRET_KEY: ${{ secrets.DEMOTESTER_IWAD_KEY }}
-      working-directory: .\build\demotester
+      working-directory: .\build-x64\demotester
     - name: Run OdaTests
       id: odatests
       if: steps.get-odatests.outcome == 'success'
@@ -87,7 +87,7 @@ jobs:
         python .\odatestcases.py
       env:
         ODAMEX_BIN: ..\demotest\odamex.exe
-      working-directory: .\build\demotester
+      working-directory: .\build-x64\demotester
       continue-on-error: true
     - name: Read OdaTests results
       if: steps.odatests.conclusion == 'success'
@@ -97,7 +97,7 @@ jobs:
         $csvData = Import-Csv -Path .\odatests_results_summary.csv
         echo "tests_total=$($csvData[0].total)" >> $env:GITHUB_OUTPUT
         echo "tests_passed=$($csvData[0].passed)" >> $env:GITHUB_OUTPUT
-      working-directory: .\build\demotester
+      working-directory: .\build-x64\demotester
     - name: Notify Discord
       if: env.DISCORD_URL != '' && steps.odatests.conclusion == 'success'
       uses: ./.github/actions/odatests-notify
@@ -109,7 +109,7 @@ jobs:
         DISCORD_URL: ${{ secrets.ODATESTS_WEBHOOK_URL }}
     - name: Upload artifact to B2
       if: github.actor != 'dependabot[bot]'
-      run: python .\ci\upload-b2.py .\build\archive Win-x64
+      run: python .\ci\upload-b2.py .\build-x64\archive Win-x64
       env:
         B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
         B2_BUCKET_ID: ${{ secrets.B2_BUCKET_ID }}
@@ -118,7 +118,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: Odamex-Win-x64
-        path: 'build/artifact/*'
+        path: 'build-x64/artifact/*'
   build-x32:
     name: Build (Visual Studio, 32-bit)
     needs: pre_job
