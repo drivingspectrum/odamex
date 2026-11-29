@@ -1,5 +1,5 @@
 param(
-    [int]$Build
+    [string]$Build
 )
 
 Set-PSDebug -Trace 1
@@ -9,7 +9,7 @@ Set-PSDebug -Trace 1
 $SHORTHASH = "${Env:GITHUB_SHA}".substring(0, 7)
 $SHORTREF = "${Env:GITHUB_REF}".replace("refs/heads/", "").replace("/", "-")
 
-$OUTFILENAME = "Odamex-x$Build-$SHORTREF-$Env:GITHUB_RUN_NUMBER-$SHORTHASH"
+$OUTFILENAME = "Odamex-$Build-$SHORTREF-$Env:GITHUB_RUN_NUMBER-$SHORTHASH"
 
 Set-Location "build-$Build"
 New-Item -Name "artifact" -ItemType "directory" | Out-Null

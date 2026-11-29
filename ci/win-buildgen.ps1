@@ -1,5 +1,5 @@
 param(
-    [int]$Build
+    [string]$Build
 )
 
 Set-PSDebug -Trace 1

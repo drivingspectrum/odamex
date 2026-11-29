@@ -46,18 +46,20 @@ jobs:
         packages: |
           b2sdk
           PyNaCl
+    - name: Install Ninja
+        run: choco install ninja --no-progress
     - name: Prepare build
-      run: .\ci\win-buildgen.ps1 -Build 64
+      run: .\ci\win-buildgen.ps1 -Build "x64"
     - name: Turn on problem matcher
       uses: ammaraskar/msvc-problem-matcher@master
     - name: Run build
-      run: cmake --build .\build\ --config RelWithDebInfo --parallel
+      run: cmake --build .\build\ -G "Ninja" --config RelWithDebInfo --parallel
     - name: Run unit tests
       run: .\build\tests\unit-tests\RelWithDebInfo\odagtest
     - name: Check cvar documentation is up to date
-      run: cmake --build .\build\ --target cvardocs-check --config RelWithDebInfo
+      run: cmake --build .\build\ -G "Ninja" --target cvardocs-check --config RelWithDebInfo
     - name: Prepare artifact
-      run: .\ci\win-artifact.ps1 -Build 64
+      run: .\ci\win-artifact.ps1 -Build "x64"
     - name: Stage artifacts for testing
       run: .\ci\win-prepare-demotest.ps1
     - name: Download OdaTests and Testing Resources
@@ -135,13 +137,13 @@ jobs:
         packages: |
           b2sdk
     - name: Prepare build
-      run: .\ci\win-buildgen.ps1 -Build 32
+      run: .\ci\win-buildgen.ps1 -Build "x32"
     - name: Run build
       run: cmake --build .\build-x32\ --config RelWithDebInfo --parallel
     - name: Check cvar documentation is up to date
       run: cmake --build .\build-x32\ --target cvardocs-check --config RelWithDebInfo
     - name: Prepare artifact
-      run: .\ci\win-artifact.ps1 -Build 32
+      run: .\ci\win-artifact.ps1 -Build "x32"
     - name: Upload artifact to B2
       if: github.actor != 'dependabot[bot]'
       run: python .\ci\upload-b2.py .\build-x32\archive Win-x32
