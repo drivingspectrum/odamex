@@ -1,7 +1,7 @@
 Set-PSDebug -Trace 1
 
-mkdir build | Out-Null
-Set-Location build
+mkdir build-$Build | Out-Null
+Set-Location build-$Build
 
 & cmake .. -G "Visual Studio 18 2026" `
     -DBUILD_OR_FAIL=1 `

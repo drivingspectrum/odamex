@@ -47,7 +47,7 @@ jobs:
           b2sdk
           PyNaCl
     - name: Prepare build
-      run: .\ci\win-buildgen.ps1
+      run: .\ci\win-buildgen.ps1 -Build 64
     - name: Turn on problem matcher
       uses: ammaraskar/msvc-problem-matcher@master
     - name: Run build
@@ -57,7 +57,7 @@ jobs:
     - name: Check cvar documentation is up to date
       run: cmake --build .\build\ --target cvardocs-check --config RelWithDebInfo
     - name: Prepare artifact
-      run: .\ci\win-artifact.ps1
+      run: .\ci\win-artifact.ps1 -Build 64
     - name: Stage artifacts for testing
       run: .\ci\win-prepare-demotest.ps1
     - name: Download OdaTests and Testing Resources
@@ -135,13 +135,13 @@ jobs:
         packages: |
           b2sdk
     - name: Prepare build
-      run: .\ci\win-x32-buildgen.ps1
+      run: .\ci\win-buildgen.ps1 -Build 32
     - name: Run build
       run: cmake --build .\build-x32\ --config RelWithDebInfo --parallel
     - name: Check cvar documentation is up to date
       run: cmake --build .\build-x32\ --target cvardocs-check --config RelWithDebInfo
     - name: Prepare artifact
-      run: .\ci\win-x32-artifact.ps1
+      run: .\ci\win-artifact.ps1 -Build 32
     - name: Upload artifact to B2
       if: github.actor != 'dependabot[bot]'
       run: python .\ci\upload-b2.py .\build-x32\archive Win-x32

@@ -5,9 +5,9 @@ Set-PSDebug -Trace 1
 $SHORTHASH = "${Env:GITHUB_SHA}".substring(0, 7)
 $SHORTREF = "${Env:GITHUB_REF}".replace("refs/heads/", "").replace("/", "-")
 
-$OUTFILENAME = "Odamex-x64-$SHORTREF-$Env:GITHUB_RUN_NUMBER-$SHORTHASH"
+$OUTFILENAME = "Odamex-x$Build-$SHORTREF-$Env:GITHUB_RUN_NUMBER-$SHORTHASH"
 
-Set-Location "build"
+Set-Location "build-$Build"
 New-Item -Name "artifact" -ItemType "directory" | Out-Null
 New-Item -Name "archive" -ItemType "directory" | Out-Null
 
@@ -20,7 +20,6 @@ Copy-Item -Path `
     ".\odamex\RelWithDebInfo\odasrv.pdb", `
     ".\odamex\RelWithDebInfo\odalaunch.exe", `
     ".\odamex\RelWithDebInfo\odalaunch.pdb", `
-    ".\odamex\RelWithDebInfo\*.dll", `
     ".\odamex\RelWithDebInfo\odamex.wad", `
     "C:\Windows\System32\msvcp140.dll", `
     "C:\Windows\System32\vcruntime140.dll", `
