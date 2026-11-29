@@ -1,5 +1,9 @@
 Set-PSDebug -Trace 1
 
+param(
+    [int]$Build
+)
+
 # Construct a filename
 
 $SHORTHASH = "${Env:GITHUB_SHA}".substring(0, 7)

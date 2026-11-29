@@ -1,5 +1,9 @@
 Set-PSDebug -Trace 1
 
+param(
+    [int]$Build
+)
+
 mkdir build-$Build | Out-Null
 Set-Location build-$Build
 
