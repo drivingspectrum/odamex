@@ -46,22 +46,16 @@ jobs:
         packages: |
           b2sdk
           PyNaCl
-    - name: Setup MSVC environment
-      uses: ilammy/msvc-dev-cmd@v1
-      with:
-        arch: x64
-    - name: Install Ninja
-      run: choco install ninja --no-progress
     - name: Prepare build
       run: .\ci\win-buildgen.ps1 -Build "x64"
     - name: Turn on problem matcher
       uses: ammaraskar/msvc-problem-matcher@master
     - name: Run build
-      run: cmake --build .\build\ -G "Ninja" --config RelWithDebInfo --parallel
+      run: cmake --build .\build\ --config RelWithDebInfo --parallel
     - name: Run unit tests
       run: .\build\tests\unit-tests\RelWithDebInfo\odagtest
     - name: Check cvar documentation is up to date
-      run: cmake --build .\build\ -G "Ninja" --target cvardocs-check --config RelWithDebInfo
+      run: cmake --build .\build\ --target cvardocs-check --config RelWithDebInfo
     - name: Prepare artifact
       run: .\ci\win-artifact.ps1 -Build "x64"
     - name: Stage artifacts for testing
