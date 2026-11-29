@@ -1,8 +1,8 @@
-Set-PSDebug -Trace 1
-
 param(
     [int]$Build
 )
+
+Set-PSDebug -Trace 1
 
 # Construct a filename
 
